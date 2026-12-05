@@ -481,28 +481,49 @@ export default function App() {
     } catch {}
   };
   const togglePref = (key: keyof typeof prefs) => setPrefs((p) => ({ ...p, [key]: !p[key] }));
-  // Theme switch with a circular wavefront (item 6): the new theme is
-  // revealed by a circle expanding from the theme button, via the View
-  // Transitions API. flushSync inside the transition callback is what
-  // makes React commit the theme change before the browser captures the
-  // new snapshot — without it the wave would reveal the old theme.
+  // Theme switch with a circular wavefront (item 6, fixed 2026-12-06):
+  // the wave is ONE layer that goes out and comes back in.
+  //   dark → light: the new (light) theme is revealed by a circle
+  //     EXPANDING from the theme button (::view-transition-new(root)).
+  //   light → dark: the old (light) theme COLLAPSES back into the
+  //     button — ::view-transition-old(root) is put on top (via the
+  //     .vt-reverse class, see preview.css) and its clip-path shrinks
+  //     from full-page to 0 at the button, so the dark theme underneath
+  //     is uncovered from the edges inward. Same layer, reverse motion.
+  // flushSync inside the transition callback is what makes React commit
+  // the theme change before the browser captures the new snapshot —
+  // without it the wave would reveal the old theme.
   // Fallback (no API, or reduced motion): instant swap.
   const toggleTheme = useCallback((sourceEl?: HTMLElement | null) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || prefs.motion;
     const el = sourceEl || themeBtnRef.current;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (reduced || typeof doc.startViewTransition !== 'function' || !el) { setIsDarkMode((v) => !v); return; }
+    const goingToDark = !isDarkMode;
     const r = el.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const transition = doc.startViewTransition(() => { flushSync(() => setIsDarkMode((v) => !v)); });
     transition.ready.then(() => {
       const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' },
-      );
+      if (goingToDark) {
+        // Reverse: light layer shrinks back into the button.
+        document.documentElement.classList.add('vt-reverse');
+        const anim = document.documentElement.animate(
+          { clipPath: [`circle(${endRadius}px at ${x}px ${y}px)`, `circle(0px at ${x}px ${y}px)`] },
+          { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-old(root)' },
+        );
+        const cleanup = () => document.documentElement.classList.remove('vt-reverse');
+        anim.onfinish = cleanup;
+        window.setTimeout(cleanup, 800); // safety net if onfinish never fires
+      } else {
+        // Outward: light theme washes over the page from the button.
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      }
     }).catch(() => {});
-  }, [prefs.motion]);
+  }, [prefs.motion, isDarkMode]);
   const pvSettings: PreviewSettings = { sound: prefs.sound, particles: prefs.particles, shake: prefs.shake, motion: prefs.motion, scrolllock: prefs.scrolllock };
 
   if (isLegacyView) return <LegacyApp />;
