@@ -21,8 +21,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Godlike",
     min: 0,
     max: 149,
-    color: "text-amber-500 dark:text-amber-400 font-extrabold animate-pulse godlike-glow",
-    bgColor: "bg-amber-500/10 border-amber-500/30",
+    color: "text-[#e3c078] font-extrabold animate-pulse godlike-glow",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Are you an AI? That reaction rate is absolutely legendary!",
       "Calm down, Flash. Even the electricity in your mouse wires is struggling to keep up with you!",
@@ -38,8 +38,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Superhuman",
     min: 150,
     max: 199,
-    color: "text-fuchsia-500 dark:text-fuchsia-400 font-bold",
-    bgColor: "bg-fuchsia-500/10 border-fuchsia-500/20",
+    color: "text-[#4cc3ff] font-bold",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Woah! You've got the reflexes of an esports pro who eats keycaps for breakfast.",
       "Excellent! Your brain's refresh rate must be running at 360Hz.",
@@ -54,8 +54,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Fast",
     min: 200,
     max: 249,
-    color: "text-rose-500 dark:text-rose-400 font-bold",
-    bgColor: "bg-rose-500/10 border-rose-500/20",
+    color: "text-[#517dff] font-bold",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Fast! You definitely have low input lag in your nervous system.",
       "Solid performance! You'd survive at least 5 minutes in a hardcore PvP lobby.",
@@ -70,8 +70,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Good",
     min: 250,
     max: 299,
-    color: "text-orange-500 dark:text-orange-400 font-semibold",
-    bgColor: "bg-orange-500/10 border-orange-500/20",
+    color: "text-[#6ea8ff] font-semibold",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Pretty good! The average human is sweating trying to keep up with you.",
       "Not bad at all. With a bit of gaming sleeve grease, you'll be hitting sub-200 in no time.",
@@ -86,8 +86,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Decent",
     min: 300,
     max: 399,
-    color: "text-emerald-500 dark:text-emerald-400 font-medium",
-    bgColor: "bg-emerald-500/10 border-emerald-500/20",
+    color: "text-[#7db1f5] font-medium",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Decent reflexes! You're standing right at the sweet spot of human performance.",
       "Comfortably decent. You're fast enough to grab the last slice of pizza from your friends.",
@@ -101,8 +101,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Average",
     min: 400,
     max: 499,
-    color: "text-amber-500 dark:text-amber-400 font-medium",
-    bgColor: "bg-amber-500/10 border-amber-500/20",
+    color: "text-[#a3bce4] font-medium",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Average. Not a potato, but maybe a slightly warm sweet potato.",
       "Perfect for playing casual turn-based strategy games, but maybe avoid competitive FPS for today.",
@@ -117,8 +117,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Below Average",
     min: 500,
     max: 599,
-    color: "text-teal-500 dark:text-teal-400 font-medium",
-    bgColor: "bg-teal-500/10 border-teal-500/20",
+    color: "text-[#8494b0] font-medium",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Oof, below average. Did you blink or did the Earth's gravity double for a second?",
       "A bit sluggish. It's like your brain is downloading the green light via dial-up internet.",
@@ -133,8 +133,8 @@ export const REACTION_TIERS: ReactionTier[] = [
     label: "Slow",
     min: 600,
     max: 699,
-    color: "text-sky-500 dark:text-sky-400 font-medium",
-    bgColor: "bg-sky-500/10 border-sky-500/20",
+    color: "text-slate-500 dark:text-slate-400 font-medium",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Ouch. A snail just passed you on the inside lane and honked.",
       "Are you playing this from Mars? Because that latency is practically interplanetary!",
@@ -150,7 +150,7 @@ export const REACTION_TIERS: ReactionTier[] = [
     min: 700,
     max: Infinity,
     color: "text-slate-500 dark:text-slate-400 font-medium",
-    bgColor: "bg-slate-500/10 border-slate-500/20",
+    bgColor: "bg-(--accent-dim) border-(--line2)",
     quotes: [
       "Wait, did you fall asleep mid-click? Hello? Anyone home?",
       "Is your mouse cursor stuck in molasses? Or are you testing this on a refrigerator screen?",
@@ -329,7 +329,7 @@ export function ReactionTimeTest({ addHistory, isDarkMode }: ReactionTimeProps) 
         className={`pv-glow relative flex h-72 w-full flex-col items-center justify-center rounded-3xl border-2 transition-all duration-150 cursor-pointer text-center p-6 select-none ${
           status === "idle"
             ? isDarkMode
-              ? "border-white/10 bg-white/5 text-white hover:border-slate-500/50"
+              ? "border-white/10 bg-white/5 text-white hover:border-(--accent)"
               : "border-slate-200 bg-white text-slate-800 hover:shadow-md"
             : status === "waiting"
               ? waitingPhase === "yellow"
@@ -415,7 +415,7 @@ export function ReactionTimeTest({ addHistory, isDarkMode }: ReactionTimeProps) 
         {status === "result" && reactionTime !== null && resultTier && (
           <div className="space-y-5 animate-scale-in">
             <div className="space-y-2">
-              <p className="text-xs uppercase tracking-widest text-emerald-500 font-bold">Your Latency</p>
+              <p className="text-xs uppercase tracking-widest text-(--accent) font-bold">Your Latency</p>
               <p className="text-6xl font-black tracking-tight text-slate-800 dark:text-white sm:text-7xl tabular-nums">
                 {reactionTime}<span className="text-2xl font-normal ml-1 text-slate-400">ms</span>
               </p>
@@ -426,7 +426,7 @@ export function ReactionTimeTest({ addHistory, isDarkMode }: ReactionTimeProps) 
                 </span>
               </div>
               {resultTier.label === 'Godlike' && (
-                <p className="text-xs font-semibold tracking-wide text-amber-500 dark:text-amber-400">hidden tier unlocked</p>
+                <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">hidden tier unlocked</p>
               )}
               
               <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto italic px-4 leading-relaxed mt-2">

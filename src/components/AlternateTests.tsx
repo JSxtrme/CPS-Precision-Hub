@@ -1411,85 +1411,85 @@ export function MoreTestsMenu({ onSelect, isDarkMode }: MoreTestsMenuProps) {
       id: "spacebar" as ViewType,
       title: "Spacebar Counter",
       desc: "Tap the spacebar as fast as possible. Perfect for measuring thumb/index HPS and spacebar rebound rate.",
-      icon: <Keyboard className="h-6 w-6 text-fuchsia-400" />,
-      color: "hover:border-fuchsia-500/50"
+      icon: <Keyboard className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "rightclick" as ViewType,
       title: "Right Click Test",
       desc: "Tests your middle-finger click velocity. Disables standard browser contextual menus for raw counting.",
-      icon: <MousePointer className="h-6 w-6 text-indigo-400" />,
-      color: "hover:border-indigo-500/50"
+      icon: <MousePointer className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "polling" as ViewType,
       title: "Mouse Polling Rate",
       desc: "Measure your mouse sensor's reporting frequency (Hz) by moving your cursor continuously in the zone.",
-      icon: <RefreshCw className="h-6 w-6 text-emerald-400" />,
-      color: "hover:border-emerald-500/50"
+      icon: <RefreshCw className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "ghosting" as ViewType,
       title: "Key Ghosting Test",
       desc: "Discover your keyboard's rollover limit. Hold down multiple keys simultaneously to see what gets blocked.",
-      icon: <Keyboard className="h-6 w-6 text-amber-400" />,
-      color: "hover:border-amber-500/50"
+      icon: <Keyboard className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "jitter" as ViewType,
       title: "Jitter Click Coach",
       desc: "Refine high-frequency wrist/arm vibration. Analyze stability, clicking rate, and target accuracy.",
-      icon: <AlertCircle className="h-6 w-6 text-pink-400" />,
-      color: "hover:border-pink-500/50"
+      icon: <AlertCircle className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "butterfly" as ViewType,
       title: "Butterfly Click Coach",
       desc: "Practice rhythmic dual-finger clicking. Optimize bounce-back timing, consistency, and alternate stroke rate.",
-      icon: <Sparkles className="h-6 w-6 text-violet-400" />,
-      color: "hover:border-violet-500/50"
+      icon: <Sparkles className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "reaction" as ViewType,
       title: "Reaction Time Test",
       desc: "The classic traffic light reaction challenge. Wait for green, tap instantly, and benchmark your neural latency.",
-      icon: <Play className="h-6 w-6 text-red-400" />,
-      color: "hover:border-red-500/50"
+      icon: <Play className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "kohi" as ViewType,
       title: "Kohi Click Test",
       desc: "Minecraft classic vintage server click simulator with retro, glowing-green terminal pixel styling.",
-      icon: <Terminal className="h-6 w-6 text-emerald-500" />,
-      color: "hover:border-emerald-500"
+      icon: <Terminal className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "dragclick" as ViewType,
       title: "Drag Click Test",
       desc: "Check your mouse switch's friction and debounce potential to maximize dragging click frequency.",
-      icon: <Mouse className="h-6 w-6 text-emerald-400" />,
-      color: "hover:border-emerald-500/50"
+      icon: <Mouse className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "doubleclick" as ViewType,
       title: "Double Click Test",
       desc: "Diagnose mechanical switch double-clicking issues and test rapid mechanical feedback limits.",
-      icon: <Sliders className="h-6 w-6 text-amber-400" />,
-      color: "hover:border-amber-500/50"
+      icon: <Sliders className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "aim" as ViewType,
       title: "Aim Trainer",
       desc: "Click randomly-appearing targets as fast and accurately as possible. Test precision and speed.",
-      icon: <Target className="h-6 w-6 text-rose-400" />,
-      color: "hover:border-rose-500/50"
+      icon: <Target className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     },
     {
       id: "scroll" as ViewType,
       title: "Scroll Speed Test",
       desc: "Measures scroll wheel speed and consistency. Track steps per second and scrolling feedback.",
-      icon: <ArrowUpDown className="h-6 w-6 text-sky-400" />,
-      color: "hover:border-sky-500/50"
+      icon: <ArrowUpDown className="h-6 w-6 text-(--accent)" />,
+      color: "hover:border-(--accent)"
     }
   ];
 
@@ -1727,9 +1727,9 @@ export function SpacebarTest({ addHistory, isDarkMode, isTouchDevice = false }: 
           }
         }}
         className={`pv-glow relative flex min-h-64 h-auto w-full flex-col items-center justify-center rounded-3xl border-2 p-6 text-center select-none transition-all ${
-          status === "finished" && !isTouchDevice ? "cursor-pointer hover:border-blue-400/40" : ""
+          status === "finished" && !isTouchDevice ? "cursor-pointer hover:border-(--accent)" : ""
         } ${
-          isSpacePressed ? "scale-98 border-blue-400" : isDarkMode ? "border-white/15" : "border-slate-200"
+          isSpacePressed ? "scale-98 border-(--accent)" : isDarkMode ? "border-white/15" : "border-slate-200"
         } ${isDarkMode ? "bg-[#0b0b1a]" : "bg-white shadow-sm text-slate-800"}`}
       onPointerMove={handleGlowMove} >
         {isTouchDevice && status === "finished" && (
@@ -1746,7 +1746,7 @@ export function SpacebarTest({ addHistory, isDarkMode, isTouchDevice = false }: 
             onTouchStart={(e) => {
               e.stopPropagation();
             }}
-            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 hover:bg-emerald-500/25 px-3.5 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer shadow-sm active:scale-95 transition-all"
+            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-(--line2) bg-(--accent-dim) hover:opacity-85 px-3.5 py-2 text-xs font-bold text-(--accent) cursor-pointer shadow-sm active:scale-95 transition-all"
           >
             <ResetIcon className="h-3.5 w-3.5" /> Reset
           </div>
@@ -1762,7 +1762,7 @@ export function SpacebarTest({ addHistory, isDarkMode, isTouchDevice = false }: 
             <p className="text-6xl font-black">{count}</p>
             {/* Visual Spacebar Key */}
             <div className={`mx-auto h-8 w-48 rounded-md border-b-4 transition-all ${
-              isSpacePressed ? "theme-bg-from-600 theme-border-from-800 translate-y-0.5 border-b" : "bg-slate-200 dark:bg-white/10 border-slate-300 dark:border-white/20"
+              isSpacePressed ? "bg-(--accent) border-(--accent) translate-y-0.5 border-b" : "bg-slate-200 dark:bg-white/10 border-slate-300 dark:border-white/20"
             }`} />
           </div>
         )}
@@ -1770,7 +1770,7 @@ export function SpacebarTest({ addHistory, isDarkMode, isTouchDevice = false }: 
           <div className="space-y-3">
             <p className="text-xs theme-text-from-dynamic uppercase font-bold tracking-widest">Completed!</p>
             <p className="text-5xl font-black">{calculatedHps.toFixed(2)} HPS</p>
-            <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-amber-800 dark:text-amber-200 bg-amber-500/5 dark:bg-amber-400/10 border border-amber-500/15 dark:border-amber-400/20 font-medium leading-relaxed">"{humorousMessage}"</p>
+            <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-slate-500 dark:text-slate-400 bg-slate-500/[0.06] border border-slate-500/15 font-medium leading-relaxed">"{humorousMessage}"</p>
             <div className="pt-2">
               <span className="text-xs font-bold theme-text-from-pulse-badge px-3 py-1.5 rounded-full inline-block animate-pulse">
                 {isTouchDevice ? "Tap the Reset button to try again!" : "Click anywhere here to reset"}
@@ -1788,7 +1788,7 @@ export function SpacebarTest({ addHistory, isDarkMode, isTouchDevice = false }: 
             onClick={handleStopManual}
             className={`w-full py-4 rounded-2xl text-base font-bold tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-2 ${
               status === "running"
-                ? "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white cursor-pointer active:scale-[0.99] hover:shadow-red-500/20"
+                ? "bg-(--hot) hover:opacity-90 text-white cursor-pointer active:scale-[0.99]"
                 : isDarkMode
                   ? "bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed"
                   : "bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed"
@@ -2028,7 +2028,7 @@ export function RightClickTest({ addHistory, isDarkMode, isTouchDevice = false }
             onTouchStart={(e) => {
               e.stopPropagation();
             }}
-            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 hover:bg-emerald-500/25 px-3.5 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer shadow-sm active:scale-95 transition-all"
+            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-(--line2) bg-(--accent-dim) hover:opacity-85 px-3.5 py-2 text-xs font-bold text-(--accent) cursor-pointer shadow-sm active:scale-95 transition-all"
           >
             <ResetIcon className="h-3.5 w-3.5" /> Reset
           </div>
@@ -2036,7 +2036,7 @@ export function RightClickTest({ addHistory, isDarkMode, isTouchDevice = false }
 
         {status === "idle" && (
           <div className="space-y-1">
-            <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">RIGHT CLICK HERE</p>
+            <p className="text-2xl font-bold text-(--accent)">RIGHT CLICK HERE</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Regular click won't work! Disable context menu active.</p>
           </div>
         )}
@@ -2048,11 +2048,11 @@ export function RightClickTest({ addHistory, isDarkMode, isTouchDevice = false }
         )}
         {status === "finished" && (
           <div className="space-y-3">
-            <p className="text-xs text-emerald-600 dark:text-emerald-400 uppercase font-bold">Finished!</p>
+            <p className="text-xs text-(--accent) uppercase font-bold">Finished!</p>
             <p className="text-5xl font-black">{calculatedCps.toFixed(2)} Right-Click CPS</p>
             <p className={`text-lg font-bold ${getRating(calculatedCps).color}`}>{getRating(calculatedCps).label}</p>
-            {calculatedCps >= 20 && <p className="text-xs font-semibold tracking-wide text-amber-500">hidden tier unlocked</p>}
-            <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-amber-800 dark:text-amber-200 bg-amber-500/5 dark:bg-amber-400/10 border border-amber-500/15 dark:border-amber-400/20 font-medium leading-relaxed">"{humorousMessage}"</p>
+            {calculatedCps >= 20 && <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">hidden tier unlocked</p>}
+            <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-slate-500 dark:text-slate-400 bg-slate-500/[0.06] border border-slate-500/15 font-medium leading-relaxed">"{humorousMessage}"</p>
             <div className="pt-2">
               <span className="text-xs font-bold theme-pulse-badge px-3 py-1.5 rounded-full inline-block animate-pulse">
                 {isTouchDevice ? "Tap the Reset button to try again!" : "Double tap Left-Click to reset"}
@@ -2070,7 +2070,7 @@ export function RightClickTest({ addHistory, isDarkMode, isTouchDevice = false }
             onClick={handleStopManual}
             className={`w-full py-4 rounded-2xl text-base font-bold tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-2 ${
               status === "running"
-                ? "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white cursor-pointer active:scale-[0.99] hover:shadow-red-500/20"
+                ? "bg-(--hot) hover:opacity-90 text-white cursor-pointer active:scale-[0.99]"
                 : isDarkMode
                   ? "bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed"
                   : "bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed"
@@ -2203,20 +2203,20 @@ export function PollingRateTest({ addHistory, isDarkMode }: { addHistory: (testT
           <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Live Rate</span>
         </div>
         <div className={`flex flex-col items-center p-4 rounded-xl border ${isDarkMode ? "bg-white/5 border-white/10" : "bg-white border-slate-200"}`}>
-          <span className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">{peakHz} Hz</span>
+          <span className="text-3xl font-bold">{peakHz} Hz</span>
           <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Peak Rate</span>
         </div>
       </div>
 
       <div
         onPointerMove={handlePointerMove}
-        className={`pv-glow relative flex h-64 w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed p-6 text-center transition-all ${
-          active ? "border-emerald-500 bg-emerald-500/5 cursor-crosshair" : isDarkMode ? "border-white/15" : "border-slate-300"
-        } ${isDarkMode ? "bg-[#0b0b1a]" : "bg-white shadow-sm text-slate-800"}`}
+        className={`pad-surface relative flex h-64 w-full flex-col items-center justify-center rounded-3xl p-6 text-center transition-all ${
+          active ? "is-running cursor-crosshair" : ""
+        }`}
       >
         {active ? (
           <div className="space-y-1">
-            <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 animate-pulse">MOVE CURSOR CONTINUOUSLY</p>
+            <p className="text-2xl font-bold text-(--accent) animate-pulse">MOVE CURSOR CONTINUOUSLY</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Keep moving mouse cursor inside this box to gather samples...</p>
           </div>
         ) : (
@@ -2224,7 +2224,7 @@ export function PollingRateTest({ addHistory, isDarkMode }: { addHistory: (testT
             <p className="text-base font-medium">Ready to test your hardware polling rate?</p>
             <button
               onClick={handleStart}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 px-6 py-3 font-semibold text-white shadow-md cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-(--primary-bg) text-(--primary-ink) hover:opacity-90 px-6 py-3 font-semibold shadow-md cursor-pointer"
             >
               <Play className="h-4 w-4" /> Start Rate Test
             </button>
@@ -2235,7 +2235,7 @@ export function PollingRateTest({ addHistory, isDarkMode }: { addHistory: (testT
       {active && (
         <button
           onClick={handleStop}
-          className="rounded-lg bg-red-600 hover:bg-red-700 px-5 py-2 text-sm font-semibold text-white cursor-pointer"
+          className="rounded-lg bg-(--hot) hover:opacity-90 px-5 py-2 text-sm font-semibold text-white cursor-pointer"
         >
           Stop & Lock Result
         </button>
@@ -2432,7 +2432,7 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
           <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Clicks</span>
         </div>
         <div className={`flex flex-col items-center p-3 rounded-xl border ${isDarkMode ? "bg-white/5 border-white/10" : "bg-white border-slate-200"}`}>
-          <span className={`text-xl font-bold ${stability > 80 ? "text-emerald-600 dark:text-emerald-400" : stability > 50 ? "text-amber-600 dark:text-amber-400" : "text-slate-500 dark:text-slate-400"}`}>{stability}%</span>
+          <span className={`text-xl font-bold ${stability > 80 ? "text-(--accent)" : stability > 50 ? "text-slate-500 dark:text-slate-400" : "text-slate-400 dark:text-slate-500"}`}>{stability}%</span>
           <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Stability</span>
         </div>
       </div>
@@ -2441,13 +2441,13 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
         onContextMenu={(e) => e.preventDefault()}
         onMouseDown={handleMouseDown}
         className={`pv-glow relative flex min-h-64 h-auto w-full select-none flex-col items-center justify-center overflow-hidden rounded-3xl border-2 p-6 text-center cursor-pointer ${
-          status === "running" ? "border-pink-500" : isDarkMode ? "border-white/15" : "border-slate-200"
+          status === "running" ? "border-(--accent)" : isDarkMode ? "border-white/15" : "border-slate-200"
         } ${isDarkMode ? "bg-[#0c0c1c]" : "bg-white shadow-sm text-slate-800"}`}
       onPointerMove={handleGlowMove} >
         {ripples.map(r => (
           <span
             key={r.id}
-            className="pointer-events-none absolute h-4 w-4 animate-[ripple_0.6s_ease-out_forwards] rounded-full bg-pink-500/40"
+            className="pointer-events-none absolute h-4 w-4 animate-[ripple_0.6s_ease-out_forwards] rounded-full bg-(--accent)"
             style={{ left: r.x, top: r.y }}
           />
         ))}
@@ -2466,7 +2466,7 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
             onTouchStart={(e) => {
               e.stopPropagation();
             }}
-            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 hover:bg-emerald-500/25 px-3.5 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer shadow-sm active:scale-95 transition-all"
+            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-(--line2) bg-(--accent-dim) hover:opacity-85 px-3.5 py-2 text-xs font-bold text-(--accent) cursor-pointer shadow-sm active:scale-95 transition-all"
           >
             <ResetIcon className="h-3.5 w-3.5" /> Reset
           </div>
@@ -2474,7 +2474,7 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
 
         {status === "idle" && (
           <div className="space-y-1">
-            <p className="text-2xl font-bold text-pink-600 dark:text-pink-400">PRACTICE JITTER CLICKING</p>
+            <p className="text-2xl font-bold text-(--accent)">PRACTICE JITTER CLICKING</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Flesh out a rapid hand/wrist tremor to reach high-frequency clicks</p>
           </div>
         )}
@@ -2483,19 +2483,19 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
             <p className="text-5xl font-black">{clicks.length}</p>
             <div className="flex gap-1 justify-center">
               {Array.from({ length: Math.min(12, clicks.length) }).map((_, i) => (
-                <div key={i} className="h-4 w-1.5 bg-pink-500 rounded-full animate-pulse" />
+                <div key={i} className="h-4 w-1.5 bg-(--accent) rounded-full animate-pulse" />
               ))}
             </div>
           </div>
         )}
         {status === "finished" && (
           <div className="space-y-2">
-            <p className="text-xs text-pink-600 dark:text-pink-400 font-bold uppercase">Jitter Results</p>
+            <p className="text-xs text-(--accent) font-bold uppercase">Jitter Results</p>
             <p className="text-4xl font-black">{calculatedCps.toFixed(2)} CPS</p>
             <p className={`text-lg font-bold ${getRating(calculatedCps).color}`}>{getRating(calculatedCps).label}</p>
-            {calculatedCps >= 20 && <p className="text-xs font-semibold tracking-wide text-amber-500">hidden tier unlocked</p>}
+            {calculatedCps >= 20 && <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">hidden tier unlocked</p>}
             <p className="text-sm font-semibold">
-              Stability Score: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{stability}%</span>
+              Stability Score: <span className={`${stability > 80 ? "text-(--accent)" : stability > 50 ? "text-slate-500 dark:text-slate-400" : "text-slate-400 dark:text-slate-500"} font-bold`}>{stability}%</span>
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm font-medium">
               {stability > 80 
@@ -2507,7 +2507,7 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
                   : "Vibration is unstable. Relax your fingers and tense only your lower forearm."}
             </p>
             {humorousMessage && (
-              <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-amber-800 dark:text-amber-200 bg-amber-500/5 dark:bg-amber-400/10 border border-amber-500/15 dark:border-amber-400/20 font-medium leading-relaxed my-2">
+              <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-slate-500 dark:text-slate-400 bg-slate-500/[0.06] border border-slate-500/15 font-medium leading-relaxed my-2">
                 "{humorousMessage}"
               </p>
             )}
@@ -2528,7 +2528,7 @@ export function JitterTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
             onClick={handleStopManual}
             className={`w-full py-4 rounded-2xl text-base font-bold tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-2 ${
               status === "running"
-                ? "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white cursor-pointer active:scale-[0.99] hover:shadow-red-500/20"
+                ? "bg-(--hot) hover:opacity-90 text-white cursor-pointer active:scale-[0.99]"
                 : isDarkMode
                   ? "bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed"
                   : "bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed"
@@ -2736,7 +2736,7 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
           <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Clicks</span>
         </div>
         <div className={`flex flex-col items-center p-3 rounded-xl border ${isDarkMode ? "bg-white/5 border-white/10" : "bg-white border-slate-200"}`}>
-          <span className={`text-xl font-bold ${stability > 80 ? "text-emerald-600 dark:text-emerald-400" : stability > 50 ? "text-amber-600 dark:text-amber-400" : "text-slate-500 dark:text-slate-400"}`}>{stability}%</span>
+          <span className={`text-xl font-bold ${stability > 80 ? "text-(--accent)" : stability > 50 ? "text-slate-500 dark:text-slate-400" : "text-slate-400 dark:text-slate-500"}`}>{stability}%</span>
           <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Stability</span>
         </div>
       </div>
@@ -2745,13 +2745,13 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
         onContextMenu={(e) => e.preventDefault()}
         onMouseDown={handleMouseDown}
         className={`pv-glow relative flex min-h-64 h-auto w-full select-none flex-col items-center justify-center overflow-hidden rounded-3xl border-2 p-6 text-center cursor-pointer ${
-          status === "running" ? "border-blue-400" : isDarkMode ? "border-white/15" : "border-slate-200"
+          status === "running" ? "border-(--accent)" : isDarkMode ? "border-white/15" : "border-slate-200"
         } ${isDarkMode ? "bg-[#0b0c1c]" : "bg-white shadow-sm text-slate-800"}`}
       onPointerMove={handleGlowMove} >
         {ripples.map(r => (
           <span
             key={r.id}
-            className="pointer-events-none absolute h-4 w-4 animate-[ripple_0.6s_ease-out_forwards] rounded-full bg-blue-400/40"
+            className="pointer-events-none absolute h-4 w-4 animate-[ripple_0.6s_ease-out_forwards] rounded-full bg-(--accent)"
             style={{ left: r.x, top: r.y }}
           />
         ))}
@@ -2770,7 +2770,7 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
             onTouchStart={(e) => {
               e.stopPropagation();
             }}
-            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 hover:bg-emerald-500/25 px-3.5 py-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 cursor-pointer shadow-sm active:scale-95 transition-all"
+            className="absolute top-4 right-4 z-30 flex items-center gap-1.5 rounded-xl border border-(--line2) bg-(--accent-dim) hover:opacity-85 px-3.5 py-2 text-xs font-bold text-(--accent) cursor-pointer shadow-sm active:scale-95 transition-all"
           >
             <ResetIcon className="h-3.5 w-3.5" /> Reset
           </div>
@@ -2778,7 +2778,7 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
 
         {status === "idle" && (
           <div className="space-y-1">
-            <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">PRACTICE BUTTERFLY CLICKING</p>
+            <p className="text-2xl font-bold text-(--accent)">PRACTICE BUTTERFLY CLICKING</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Drum your index and middle fingers alternately on the mouse button</p>
           </div>
         )}
@@ -2787,19 +2787,19 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
             <p className="text-5xl font-black">{clicks.length}</p>
             <div className="flex gap-1 justify-center">
               {Array.from({ length: Math.min(12, clicks.length) }).map((_, i) => (
-                <div key={i} className="h-4 w-1.5 bg-blue-500 rounded-full animate-pulse" />
+                <div key={i} className="h-4 w-1.5 bg-(--accent) rounded-full animate-pulse" />
               ))}
             </div>
           </div>
         )}
         {status === "finished" && (
           <div className="space-y-2">
-            <p className="text-xs text-blue-600 dark:text-blue-400 font-bold uppercase">Butterfly Results</p>
+            <p className="text-xs text-(--accent) font-bold uppercase">Butterfly Results</p>
             <p className="text-4xl font-black">{calculatedCps.toFixed(2)} CPS</p>
             <p className={`text-lg font-bold ${getRating(calculatedCps).color}`}>{getRating(calculatedCps).label}</p>
-            {calculatedCps >= 20 && <p className="text-xs font-semibold tracking-wide text-amber-500">hidden tier unlocked</p>}
+            {calculatedCps >= 20 && <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">hidden tier unlocked</p>}
             <p className="text-sm font-semibold">
-              Stability Score: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{stability}%</span>
+              Stability Score: <span className={`${stability > 80 ? "text-(--accent)" : stability > 50 ? "text-slate-500 dark:text-slate-400" : "text-slate-400 dark:text-slate-500"} font-bold`}>{stability}%</span>
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm font-medium">
               {stability > 80 
@@ -2811,7 +2811,7 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
                   : "Inconsistent timing. Work on developing a steady 'one-two' tap-tap tempo."}
             </p>
             {humorousMessage && (
-              <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-amber-800 dark:text-amber-200 bg-amber-500/5 dark:bg-amber-400/10 border border-amber-500/15 dark:border-amber-400/20 font-medium leading-relaxed my-2">
+              <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-slate-500 dark:text-slate-400 bg-slate-500/[0.06] border border-slate-500/15 font-medium leading-relaxed my-2">
                 "{humorousMessage}"
               </p>
             )}
@@ -2832,7 +2832,7 @@ export function ButterflyTest({ addHistory, isDarkMode, isTouchDevice = false }:
             onClick={handleStopManual}
             className={`w-full py-4 rounded-2xl text-base font-bold tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-2 ${
               status === "running"
-                ? "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white cursor-pointer active:scale-[0.99] hover:shadow-red-500/20"
+                ? "bg-(--hot) hover:opacity-90 text-white cursor-pointer active:scale-[0.99]"
                 : isDarkMode
                   ? "bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed"
                   : "bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed"
@@ -3340,7 +3340,7 @@ export function DragClickTest({ addHistory, isDarkMode, isTouchDevice = false }:
                   isTouchDevice
                     ? "opacity-40 text-slate-400 dark:text-slate-500 cursor-not-allowed"
                     : dragType === "left"
-                      ? "bg-white dark:bg-white/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-slate-200/50 dark:border-white/10 " + (isTesting ? "opacity-70 cursor-not-allowed" : "cursor-pointer")
+                      ? "bg-white dark:bg-white/10 text-(--accent) shadow-xs border border-slate-200/50 dark:border-white/10 " + (isTesting ? "opacity-70 cursor-not-allowed" : "cursor-pointer")
                       : "text-slate-500 " + (isTesting ? "opacity-30 cursor-not-allowed" : "hover:text-slate-900 dark:hover:text-white cursor-pointer")
                 }`}
               >
@@ -3353,7 +3353,7 @@ export function DragClickTest({ addHistory, isDarkMode, isTouchDevice = false }:
                   isTouchDevice
                     ? "opacity-40 text-slate-400 dark:text-slate-500 cursor-not-allowed"
                     : dragType === "right"
-                      ? "bg-white dark:bg-white/10 text-emerald-600 dark:text-emerald-400 shadow-xs border border-slate-200/50 dark:border-white/10 " + (isTesting ? "opacity-70 cursor-not-allowed" : "cursor-pointer")
+                      ? "bg-white dark:bg-white/10 text-(--accent) shadow-xs border border-slate-200/50 dark:border-white/10 " + (isTesting ? "opacity-70 cursor-not-allowed" : "cursor-pointer")
                       : "text-slate-500 " + (isTesting ? "opacity-30 cursor-not-allowed" : "hover:text-slate-900 dark:hover:text-white cursor-pointer")
                 }`}
               >
@@ -3389,17 +3389,13 @@ export function DragClickTest({ addHistory, isDarkMode, isTouchDevice = false }:
       <button
         onMouseDown={triggerClick}
         onContextMenu={(e) => e.preventDefault()}
-        className={`pv-glow w-full h-64 rounded-3xl border-2 border-dashed flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 select-none outline-none cursor-pointer ${
-          status === "running"
-            ? "bg-emerald-500/5 border-emerald-500/50 scale-[0.99] shadow-[0_0_20px_rgba(16,185,129,0.1)]"
-            : status === "finished"
-            ? "bg-slate-500/5 border-slate-300 dark:border-white/10"
-            : "bg-transparent border-slate-200 dark:border-white/10 hover:border-emerald-500/30 hover:bg-emerald-500/[0.01]"
+        className={`pad-surface w-full h-64 rounded-3xl flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 select-none outline-none cursor-pointer ${
+          status === "running" ? "is-running" : ""
         }`}
       onPointerMove={handleGlowMove} >
         {status === "idle" && (
           <div className="space-y-1 text-center px-4">
-            <p className="text-2xl font-bold text-emerald-500 dark:text-emerald-400 uppercase">
+            <p className="text-2xl font-bold text-(--accent) uppercase">
               {isTouchDevice ? "DRAG CLICK HERE" : `DRAG ${dragType === "left" ? "LEFT" : "RIGHT"} CLICK HERE`}
             </p>
             <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm">
@@ -3416,21 +3412,21 @@ export function DragClickTest({ addHistory, isDarkMode, isTouchDevice = false }:
             <p className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider">
               {duration === -1 ? `Manual Mode • ${timeLeft.toFixed(1)}s` : `Time Left: ${timeLeft.toFixed(1)}s`}
             </p>
-            <p className="text-sm font-bold text-emerald-500">{currentCps.toFixed(1)} Live CPS</p>
+            <p className="text-sm font-bold text-(--accent)">{currentCps.toFixed(1)} Live CPS</p>
           </div>
         )}
 
         {status === "finished" && (
           <div className="text-center space-y-3 p-4">
-            <p className="text-xs text-emerald-500 font-bold uppercase">Test Completed!</p>
+            <p className="text-xs text-(--accent) font-bold uppercase">Test Completed!</p>
             <p className="text-5xl font-black">{finalCps.toFixed(2)} Drag CPS</p>
             <p className={`text-lg font-bold ${getRating(finalCps).color}`}>{getRating(finalCps).label}</p>
-            {finalCps >= 20 && <p className="text-xs font-semibold tracking-wide text-amber-500">hidden tier unlocked</p>}
-            <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-emerald-800 dark:text-emerald-200 bg-emerald-500/5 border border-emerald-500/15 font-medium leading-relaxed">
+            {finalCps >= 20 && <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">hidden tier unlocked</p>}
+            <p className="text-xs italic py-1.5 px-3 rounded-xl max-w-sm mx-auto text-slate-500 dark:text-slate-400 bg-slate-500/[0.06] border border-slate-500/15 font-medium leading-relaxed">
               "{humorousMessage}"
             </p>
             {!isTouchDevice && (
-              <p className="text-[10px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400 animate-pulse">
+              <p className="text-[10px] font-bold tracking-widest text-(--accent) animate-pulse">
                 DOUBLE TAP {dragType === "right" ? "LEFT" : "RIGHT"} CLICK TO RESET
               </p>
             )}
@@ -3446,7 +3442,7 @@ export function DragClickTest({ addHistory, isDarkMode, isTouchDevice = false }:
             onClick={handleStopManual}
             className={`w-full py-4 rounded-2xl text-base font-bold tracking-wide uppercase transition-all shadow-md flex items-center justify-center gap-2 ${
               status === "running"
-                ? "bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white cursor-pointer active:scale-[0.99] hover:shadow-red-500/20"
+                ? "bg-(--hot) hover:opacity-90 text-white cursor-pointer active:scale-[0.99]"
                 : isDarkMode
                   ? "bg-white/5 border border-white/10 text-slate-500 cursor-not-allowed"
                   : "bg-slate-100 border border-slate-200 text-slate-400 cursor-not-allowed"
@@ -3535,18 +3531,18 @@ export function DoubleClickTest({ addHistory, isDarkMode, isTouchDevice = false 
     setHumorousMessage("");
   };
 
-  let statusColor = "text-emerald-500 dark:text-emerald-400";
+  let statusColor = "text-(--accent)";
   let statusText = "Standard Clicks Only";
   let statusDesc = "Consistently registering single clicks. Perfect for general accuracy, desktop navigation, and precision tasks.";
 
   if (doubleClicksCount > 0) {
     const ratio = Math.min(1.0, (doubleClicksCount * 2) / Math.max(1, totalClicks));
     if (ratio > 0.15) {
-      statusColor = "text-rose-500 dark:text-rose-400";
+      statusColor = "text-(--hot)";
       statusText = "High CPS Potential / Active Chatter";
       statusDesc = "Highly responsive double-clicking active! Outstanding potential for pushing ultra-high CPS limits in competitive clicking or games like Minecraft.";
     } else {
-      statusColor = "text-amber-500 dark:text-amber-400";
+      statusColor = "text-[#e3c078]";
       statusText = "Moderate CPS Boost / Sensitive Switches";
       statusDesc = "Sensitive switches with moderate double-clicks detected. Great for gaining a quick mechanical speed advantage without sacrificing normal control.";
     }
@@ -3570,7 +3566,7 @@ export function DoubleClickTest({ addHistory, isDarkMode, isTouchDevice = false 
       <div className="w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-500/5 p-4 flex flex-col gap-2">
         <div className="flex justify-between items-center text-xs">
           <span className="font-bold text-slate-600 dark:text-slate-300">Double Click Delay Threshold:</span>
-          <span className="font-mono font-black text-amber-500">{threshold}ms</span>
+          <span className="font-mono font-black text-(--accent)">{threshold}ms</span>
         </div>
         <input
           type="range"
@@ -3579,7 +3575,7 @@ export function DoubleClickTest({ addHistory, isDarkMode, isTouchDevice = false 
           step="5"
           value={threshold}
           onChange={(e) => setThreshold(Number(e.target.value))}
-          className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-amber-500"
+          className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-(--accent)"
         />
         <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-normal">
           Any consecutive click registering under this duration is flagged as an intentional or mechanical double click. Standard gaming mouse delay is 40-80ms.
@@ -3593,11 +3589,11 @@ export function DoubleClickTest({ addHistory, isDarkMode, isTouchDevice = false 
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-3 text-center">
           <p className="text-[10px] uppercase font-bold text-slate-400">Double Clicks</p>
-          <p className="text-2xl font-black text-rose-500 dark:text-rose-400">{doubleClicksCount}</p>
+          <p className="text-2xl font-black text-(--hot)">{doubleClicksCount}</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-3 text-center">
           <p className="text-[10px] uppercase font-bold text-slate-400">Double-Click Rate</p>
-          <p className="text-2xl font-black text-amber-500">
+          <p className="text-2xl font-black">
             {totalClicks > 0 ? `${Math.min(100, ((doubleClicksCount * 2) / totalClicks) * 100).toFixed(1)}%` : "0%"}
           </p>
         </div>
@@ -3605,9 +3601,9 @@ export function DoubleClickTest({ addHistory, isDarkMode, isTouchDevice = false 
 
       <button
         onMouseDown={handleZoneClick}
-        className="pv-glow w-full h-40 rounded-3xl border-2 border-dashed border-amber-500/20 bg-amber-500/[0.01] hover:border-amber-500/40 hover:bg-amber-500/[0.03] active:scale-[0.99] transition-all flex flex-col items-center justify-center relative select-none outline-none cursor-pointer"
+        className="pad-surface w-full h-40 rounded-3xl transition-all flex flex-col items-center justify-center relative select-none outline-none cursor-pointer"
       onPointerMove={handleGlowMove} >
-        <p className="text-xl font-bold text-amber-500">CLICK TEST AREA</p>
+        <p className="text-xl font-bold text-(--accent)">CLICK TEST AREA</p>
         <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">Click here continuously at normal or high speed</p>
       </button>
 
@@ -3632,7 +3628,7 @@ export function DoubleClickTest({ addHistory, isDarkMode, isTouchDevice = false 
               clickLogs.map(log => (
                 <div key={log.id} className="flex justify-between items-center border-b border-slate-100 dark:border-white/5 pb-1">
                   <span className="text-slate-400">Interval:</span>
-                  <span className={log.isDouble ? "text-rose-500 dark:text-rose-400 font-bold" : "text-emerald-500 font-medium"}>
+                  <span className={log.isDouble ? "text-(--hot) font-bold" : "text-(--accent) font-medium"}>
                     {log.interval.toFixed(1)} ms {log.isDouble ? "⚡ [DOUBLE]" : "✓"}
                   </span>
                 </div>
@@ -3792,19 +3788,19 @@ export function AimTrainer({ addHistory, isDarkMode, isTouchDevice = false, onAi
       <div className="w-full grid grid-cols-4 gap-3 text-center">
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Hits</p>
-          <p className="text-lg font-black text-emerald-500">{hits}</p>
+          <p className="text-lg font-black">{hits}</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Accuracy</p>
-          <p className="text-lg font-black theme-text-to-dynamic">{accuracy.toFixed(0)}%</p>
+          <p className="text-lg font-black">{accuracy.toFixed(0)}%</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Avg Time</p>
-          <p className="text-lg font-black text-amber-500">{avgReaction > 0 ? `${avgReaction.toFixed(0)}ms` : "0ms"}</p>
+          <p className="text-lg font-black">{avgReaction > 0 ? `${avgReaction.toFixed(0)}ms` : "0ms"}</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Time Left</p>
-          <p className="text-lg font-black text-rose-500">{timeLeft.toFixed(1)}s</p>
+          <p className="text-lg font-black">{timeLeft.toFixed(1)}s</p>
         </div>
       </div>
 
@@ -3818,16 +3814,14 @@ export function AimTrainer({ addHistory, isDarkMode, isTouchDevice = false, onAi
       <div
         ref={arenaRef}
         onClick={handleArenaClick}
-        className={`pv-glow w-full h-80 rounded-3xl relative border overflow-hidden transition-all duration-300 ${
-          status === "running"
-            ? "bg-slate-950 border-rose-500/20 cursor-crosshair"
-            : "bg-slate-900/5 border-slate-200 dark:border-white/10"
+        className={`pad-surface w-full h-80 rounded-3xl relative overflow-hidden transition-all duration-300 ${
+          status === "running" ? "is-running cursor-crosshair" : ""
         }`}
       onPointerMove={handleGlowMove} >
         {status === "idle" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <div className="bg-rose-500/10 p-4 rounded-full border border-rose-500/20">
-              <Target className="h-10 w-10 text-rose-500" />
+            <div className="bg-(--accent-dim) p-4 rounded-full border border-(--line2)">
+              <Target className="h-10 w-10 text-(--accent)" />
             </div>
             <div className="space-y-1">
               <p className="text-lg font-bold text-slate-700 dark:text-slate-200">Are you ready to test your precision?</p>
@@ -3835,7 +3829,7 @@ export function AimTrainer({ addHistory, isDarkMode, isTouchDevice = false, onAi
             </div>
             <button
               onClick={handleStart}
-              className="px-6 py-2.5 bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white font-bold text-sm tracking-widest uppercase rounded-xl transition-all shadow-md shadow-rose-500/15 cursor-pointer"
+              className="px-6 py-2.5 bg-(--primary-bg) text-(--primary-ink) hover:opacity-90 active:scale-[0.98] font-bold text-sm tracking-widest uppercase rounded-xl transition-all shadow-md cursor-pointer"
             >
               Start Trainer
             </button>
@@ -3852,29 +3846,29 @@ export function AimTrainer({ addHistory, isDarkMode, isTouchDevice = false, onAi
               width: `${target.size}px`,
               height: `${target.size}px`,
             }}
-            className="rounded-full bg-rose-500 hover:bg-rose-400 flex items-center justify-center cursor-pointer shadow-[0_0_15px_rgba(239,68,68,0.6)] border border-white/40 group active:scale-90"
+            className="rounded-full bg-(--accent) hover:opacity-90 flex items-center justify-center cursor-pointer shadow-[0_0_15px_var(--accent)] border border-white/40 group active:scale-90"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
           </button>
         )}
 
         {status === "finished" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-3 bg-slate-950/95">
-            <p className="text-xs text-rose-500 font-bold uppercase tracking-widest">Training Ended</p>
-            <p className="text-5xl font-black text-white">{hits} Hits</p>
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-3 bg-(--pad)">
+            <p className="text-xs text-(--accent) font-bold uppercase tracking-widest">Training Ended</p>
+            <p className="text-5xl font-black text-slate-800 dark:text-white">{hits} Hits</p>
             <div className="flex gap-4 text-xs font-mono text-slate-400">
-              <span>ACCURACY: <b className="theme-text-to">{accuracy.toFixed(1)}%</b></span>
+              <span>ACCURACY: <b className="text-(--accent)">{accuracy.toFixed(1)}%</b></span>
               <span>•</span>
-              <span>REACTION: <b className="text-amber-400">{avgReaction.toFixed(0)}ms</b></span>
+              <span>REACTION: <b className="text-(--accent)">{avgReaction.toFixed(0)}ms</b></span>
               <span>•</span>
-              <span>MISSES: <b className="text-rose-400">{misses}</b></span>
+              <span>MISSES: <b className="text-(--accent)">{misses}</b></span>
             </div>
-            <p className="text-[11px] max-w-xs text-slate-300 italic py-1 px-3 border border-white/5 rounded-lg bg-white/5">
+            <p className="text-[11px] max-w-xs text-slate-500 dark:text-slate-400 italic py-1 px-3 border border-slate-200 dark:border-white/10 rounded-lg bg-white dark:bg-white/5">
               "{humorousMessage}"
             </p>
             <button
               onClick={handleReset}
-              className="mt-3 px-6 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-widest rounded-xl transition-colors cursor-pointer"
+              className="mt-3 px-6 py-2 bg-(--primary-bg) text-(--primary-ink) hover:opacity-90 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors cursor-pointer"
             >
               Restart
             </button>
@@ -4046,19 +4040,19 @@ export function ScrollTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
       <div className="w-full grid grid-cols-4 gap-3 text-center">
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Total Steps</p>
-          <p className="text-lg font-black text-sky-500">{scrollSteps}</p>
+          <p className="text-lg font-black">{scrollSteps}</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Steps/Sec</p>
-          <p className="text-lg font-black theme-text-to-dynamic">{stepsSec.toFixed(1)}</p>
+          <p className="text-lg font-black">{stepsSec.toFixed(1)}</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Peak Velocity</p>
-          <p className="text-lg font-black text-amber-500">{peakSpeed} stp/s</p>
+          <p className="text-lg font-black">{peakSpeed} stp/s</p>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-2 flex flex-col justify-center">
           <p className="text-[9px] uppercase font-bold text-slate-400">Time Left</p>
-          <p className="text-lg font-black text-rose-500">{timeLeft.toFixed(1)}s</p>
+          <p className="text-lg font-black">{timeLeft.toFixed(1)}s</p>
         </div>
       </div>
 
@@ -4071,10 +4065,8 @@ export function ScrollTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
       />
       <div
         ref={scrollZoneRef}
-        className={`pv-glow w-full h-56 rounded-3xl relative border flex flex-col items-center justify-center transition-all duration-300 select-none overflow-hidden ${
-          status === "running"
-            ? "bg-sky-500/[0.02] border-sky-500/50 scale-[0.99] shadow-[0_0_20px_rgba(56,189,248,0.1)] cursor-ns-resize"
-            : "bg-transparent border-slate-200 dark:border-white/10 hover:border-sky-500/30 hover:bg-sky-500/[0.01]"
+        className={`pad-surface w-full h-56 rounded-3xl relative flex flex-col items-center justify-center transition-all duration-300 select-none overflow-hidden ${
+          status === "running" ? "is-running cursor-ns-resize" : ""
         }`}
       onPointerMove={handleGlowMove} >
         {status === "idle" && (
@@ -4082,7 +4074,7 @@ export function ScrollTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
             <p className="text-slate-700 dark:text-slate-200 font-bold text-sm">Scroll Zone ready</p>
             <button
               onClick={handleStart}
-              className="px-6 py-2 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs tracking-widest uppercase rounded-xl transition-all cursor-pointer"
+              className="px-6 py-2 bg-(--primary-bg) text-(--primary-ink) hover:opacity-90 font-bold text-xs tracking-widest uppercase rounded-xl transition-all cursor-pointer"
             >
               Start Scrolling
             </button>
@@ -4091,15 +4083,15 @@ export function ScrollTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
 
         {status === "running" && (
           <div className="text-center space-y-2 animate-pulse">
-            <ArrowUpDown className="h-8 w-8 text-sky-500 mx-auto mb-1 animate-bounce" />
-            <p className="text-lg font-black text-sky-500">SCROLL VIGOROUSLY HERE</p>
+            <ArrowUpDown className="h-8 w-8 text-(--accent) mx-auto mb-1 animate-bounce" />
+            <p className="text-lg font-black text-(--accent)">SCROLL VIGOROUSLY HERE</p>
             <p className="text-[10px] text-slate-400">Up: {upCount} steps | Down: {downCount} steps</p>
           </div>
         )}
 
         {status === "finished" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center space-y-2 bg-white dark:bg-[#09090b] z-10">
-            <p className="text-xs text-sky-500 font-bold uppercase tracking-wider">Test Completed</p>
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center space-y-2 bg-(--pad) z-10">
+            <p className="text-xs text-(--accent) font-bold uppercase tracking-wider">Test Completed</p>
             <p className="text-4xl font-black">{scrollSteps} Total Steps</p>
             <p className="text-sm font-bold theme-text-to-dynamic">{(scrollSteps / duration).toFixed(1)} Steps per Second</p>
             <p className="text-[11px] max-w-sm text-slate-500 dark:text-slate-400 italic font-medium leading-relaxed bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 p-2 rounded-xl">
@@ -4107,7 +4099,7 @@ export function ScrollTest({ addHistory, isDarkMode, isTouchDevice = false }: Al
             </p>
             <button
               onClick={handleReset}
-              className="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-1.5 bg-(--primary-bg) text-(--primary-ink) hover:opacity-90 text-xs font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
             >
               Restart
             </button>
