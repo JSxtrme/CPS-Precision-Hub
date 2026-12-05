@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { flushSync } from 'react-dom';
 import { ViewType, HistoryItem } from './types';
 import './preview.css';
 import FAQs from './components/FAQs';
@@ -41,7 +42,7 @@ function initialView(): PvView {
   } catch { return 'cps'; }
 }
 
-const SCRUB_TEXT = 'Most click counters give you a single number and nothing more. This measures the full picture — timing, technique and hardware — precise to the sub-millisecond, and presents it simply, so you always know exactly where you stand.';
+const SCRUB_TEXT = 'Most click counters give you a single number and nothing more. This measures the full picture — timing, technique and hardware — precise to the sub-millisecond, with live velocity analysis and a clear, honest ranking, and presents it simply, so you always know exactly where you stand. The first click starts the clock.';
 const SCRUB_HL = new Set(['picture', 'precise', 'simply,']);
 
 // Preview toolkit, verbatim from the HTML (TOOLS array): 12 modules, MODULE 01/12 style.
@@ -179,6 +180,8 @@ export default function App() {
   const progressRef = useRef<HTMLDivElement | null>(null);
   const backTopRef = useRef<HTMLButtonElement | null>(null);
   const bgRef = useRef<HTMLDivElement | null>(null);
+  const bgDotsRef = useRef<HTMLDivElement | null>(null);
+  const themeBtnRef = useRef<HTMLButtonElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const cursorDotRef = useRef<HTMLDivElement | null>(null);
   const cursorRingRef = useRef<HTMLDivElement | null>(null);
@@ -227,7 +230,15 @@ export default function App() {
       const max = Math.max(document.documentElement.scrollHeight - vh, 1);
       const prog = Math.max(0, Math.min(1, window.scrollY / max));
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${prog.toFixed(4)})`;
-      if (headerRef.current) headerRef.current.classList.toggle('scrolled', window.scrollY > 12);
+      if (headerRef.current) {
+        headerRef.current.classList.toggle('scrolled', window.scrollY > 12);
+        // Header morph (item 5, PC only via CSS): past 48px the header
+        // detaches into a floating pill; back at the top it is a
+        // full-width rectangle again. The class is toggled here for all
+        // widths — the pill styling itself is gated to fine-pointer
+        // desktop in preview.css, so mobile is untouched.
+        headerRef.current.classList.toggle('is-pill', window.scrollY > 48);
+      }
       // Back-to-top button: same ticking rAF update as the progress hairline,
       // so no second scroll listener and no re-render per frame. Visibility is
       // a class toggle on the button itself (see .pv-back-top in preview.css).
@@ -319,6 +330,24 @@ export default function App() {
     raf = requestAnimationFrame(loop);
     return () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onDown); window.removeEventListener('pointerup', onUp); cancelAnimationFrame(raf); };
   }, [cursorOn]);
+
+  // Dot-grid cursor dimming (item 3, PC only): on fine-pointer devices the
+  // dots dim in a soft halo around the cursor. The halo position lives in
+  // --dx/--dy on the .bg-dots layer, updated through a rAF-throttled
+  // pointermove listener — no React state, no re-render, mask only.
+  useEffect(() => {
+    if (isLegacyView) return;
+    const el = bgDotsRef.current; if (!el) return;
+    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || prefs.motion) return;
+    let raf = 0, mx = -9999, my = -9999;
+    const apply = () => { raf = 0; el.style.setProperty('--dx', `${mx}px`); el.style.setProperty('--dy', `${my}px`); };
+    const onMove = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
+    const onLeave = () => { mx = -9999; my = -9999; if (!raf) raf = requestAnimationFrame(apply); };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    return () => { window.removeEventListener('pointermove', onMove); document.documentElement.removeEventListener('pointerleave', onLeave); if (raf) cancelAnimationFrame(raf); };
+  }, [isLegacyView, prefs.motion]);
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, [activeView]);
   useEffect(() => {
@@ -452,6 +481,28 @@ export default function App() {
     } catch {}
   };
   const togglePref = (key: keyof typeof prefs) => setPrefs((p) => ({ ...p, [key]: !p[key] }));
+  // Theme switch with a circular wavefront (item 6): the new theme is
+  // revealed by a circle expanding from the theme button, via the View
+  // Transitions API. flushSync inside the transition callback is what
+  // makes React commit the theme change before the browser captures the
+  // new snapshot — without it the wave would reveal the old theme.
+  // Fallback (no API, or reduced motion): instant swap.
+  const toggleTheme = useCallback((sourceEl?: HTMLElement | null) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || prefs.motion;
+    const el = sourceEl || themeBtnRef.current;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+    if (reduced || typeof doc.startViewTransition !== 'function' || !el) { setIsDarkMode((v) => !v); return; }
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const transition = doc.startViewTransition(() => { flushSync(() => setIsDarkMode((v) => !v)); });
+    transition.ready.then(() => {
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    }).catch(() => {});
+  }, [prefs.motion]);
   const pvSettings: PreviewSettings = { sound: prefs.sound, particles: prefs.particles, shake: prefs.shake, motion: prefs.motion, scrolllock: prefs.scrolllock };
 
   if (isLegacyView) return <LegacyApp />;
@@ -468,6 +519,7 @@ export default function App() {
   return (
     <div className={`pv-scope${prefs.cursor ? '' : ' no-cursor'}`} ref={scopeRef}>
       <div className="bg-fx" ref={bgRef} aria-hidden="true" />
+      <div className="bg-dots" ref={bgDotsRef} aria-hidden="true" />
       {prefs.grain && <div className="grain" aria-hidden="true" />}
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       {cursorOn && <><div className="cursor-dot" ref={cursorDotRef} aria-hidden="true" /><div className="cursor-ring" ref={cursorRingRef} aria-hidden="true" /></>}
@@ -488,7 +540,7 @@ export default function App() {
           <div className="head-tools">
             <span className="device-badge"><i /><span>{isTouchDevice ? 'TOUCH · TAP' : 'PC · MOUSE'}</span></span>
             <button type="button" className="icon-btn" aria-pressed={prefs.sound} aria-label="Toggle click sounds" title="Click sounds" onClick={() => togglePref('sound')}>♪</button>
-            <button type="button" className="icon-btn" aria-label="Toggle light / dark theme" title="Theme" onClick={() => setIsDarkMode(!isDarkMode)}>{isDarkMode ? '☀' : '☾'}</button>
+            <button type="button" ref={themeBtnRef} className="icon-btn" aria-label="Toggle light / dark theme" title="Theme" onClick={(e) => toggleTheme(e.currentTarget)}>{isDarkMode ? '☀' : '☾'}</button>
           </div>
         </div>
       </header>
@@ -496,9 +548,7 @@ export default function App() {
         {activeView === 'cps' && (
           <section className="view" id="view-cps">
             <div className="hero">
-              <div className="serial">CPS Test · Module 01</div>
               <h1 className="mega hero-in">How fast can<br />you <span className="acc">click?</span></h1>
-              <p className="hero-sub">A precision click-speed test with sub-millisecond timing, live velocity analysis and a clear, honest ranking. <b>The first click starts the clock.</b></p>
               <div className="hero-meta">
                 <div className="hm"><b><CountUp target={12} /></b>Test modules</div>
                 <div className="hm"><b><CountUp target={8} /></b>Rank tiers</div>
@@ -610,7 +660,7 @@ export default function App() {
                 <div className="panel-head"><h3>Appearance</h3><span className="tag">LIVE</span></div>
                 <div className="set-body">
                   <div className="set-row"><div className="s-txt"><b>Theme</b><span>Deep navy dark, or a clean, bright light finish.</span></div>
-                    <div className="seg" role="group" aria-label="Theme"><button type="button" className={isDarkMode ? 'active' : ''} onClick={() => setIsDarkMode(true)}>Dark</button><button type="button" className={!isDarkMode ? 'active' : ''} onClick={() => setIsDarkMode(false)}>Light</button></div></div>
+                    <div className="seg" role="group" aria-label="Theme"><button type="button" className={isDarkMode ? 'active' : ''} onClick={(e) => { if (!isDarkMode) toggleTheme(e.currentTarget); }}>Dark</button><button type="button" className={!isDarkMode ? 'active' : ''} onClick={(e) => { if (isDarkMode) toggleTheme(e.currentTarget); }}>Light</button></div></div>
                   <div className="set-row"><div className="s-txt"><b>Accent colour</b><span>A family of considered blues — recolours pads, graphs, ranks and cursor.</span></div>
                     <div className="swatches" role="group" aria-label="Accent colour">
                       {([['navy', '#6ea8ff'], ['cobalt', '#517dff'], ['sky', '#4cc3ff'], ['slate', '#a3bce4']] as const).map(([id, bg]) => (
