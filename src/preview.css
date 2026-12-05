@@ -192,7 +192,14 @@
         width:100%; margin:0 auto; box-sizing:border-box;
         backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4);
         background:color-mix(in srgb, var(--bg) 72%, transparent);
-        border-bottom:1px solid transparent; transition:border-color .3s ease, background .3s ease;
+        /* All four sides explicitly transparent (2026-12-06): the old
+           `border-bottom` only left top/left/right at width 0 with
+           color = currentColor (near-white --text in dark mode). When
+           .is-pill gave them width, that white flashed as a hard rim
+           while border-color faded to --line. Transparent everywhere
+           means no border colour can ever appear. .scrolled still
+           tints only the bottom border via border-bottom-color. */
+        border:1px solid transparent; transition:border-color .3s ease, background .3s ease;
       }
 .pv-scope header.scrolled{ border-bottom-color:var(--line); background:color-mix(in srgb, var(--bg) 86%, transparent); }
 /* Header morph (item 5, PC ONLY): at the top the header is the
@@ -207,7 +214,15 @@
 @media (min-width:861px) and (hover:hover) and (pointer:fine){
   .pv-scope header.is-pill{
         top:12px; width:min(1160px, calc(100% - 32px)); margin:0 auto;
-        border:1px solid var(--line); border-radius:999px;
+        /* NO visible border on the pill, either theme (2026-12-06):
+           the old `border:1px solid var(--line)` flashed a white rim
+           during the morph — the top/left/right border colours start
+           at currentColor (rgb(238,243,255) in dark mode, measured
+           96.5% white 60ms into the morph) and only fade to --line
+           over .3s. A transparent border + padding-box clip keeps the
+           edge exactly the page background at every frame; lift comes
+           from the blur + soft shadow only, never a hard rim. */
+        border:1px solid transparent; background-clip:padding-box; border-radius:999px;
         background:color-mix(in srgb, var(--bg) 82%, transparent);
         box-shadow:0 18px 44px -18px rgba(1,4,12,.55);
       }
